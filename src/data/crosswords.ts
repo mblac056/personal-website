@@ -9,6 +9,14 @@ export interface Crossword {
 
 export const crosswords: Crossword[] = [
   {
+    id: 'ringing-out-a-sad-farewell',
+    title: 'Ringing Out A Sad Farewell',
+    date: '2026-07-01',
+    tags: ['Barbershop'],
+    description: `<p>Published in the <a href="https://files.barbershop.org/PDFs/Harmonizer/2026-issues/Harmonizer_vol86_no4_julaug2026b.pdf#page=12" target="_blank" rel="noreferrer noopener">July / August 2026 Harmonizer</a></p>`,
+    puzzleId: '65a2da30'
+  },
+  {
     id: 'submission-9',
     title: 'Submission 9',
     date: '2026-09-09',
