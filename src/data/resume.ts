@@ -1073,8 +1073,7 @@ export const resumeItems: ResumeItem[] = [
     title: 'Member - Governance Committee',
     organization: 'AgScape',
     organizationLink: 'https://agscape.ca/',
-    startDate: 'May 2024',
-    endDate: '2025'
+    startDate: 'May 2024'
   },
   {
     id: 122,
@@ -1083,7 +1082,7 @@ export const resumeItems: ResumeItem[] = [
     title: 'Chair - Governance Committee',
     organization: 'AgScape',
     organizationLink: 'https://agscape.ca/',
-    startDate: '2026',
+    startDate: 'Sep 2026',
     significant: true
   },
   {
