@@ -39,6 +39,17 @@ export const resumeItems: ResumeItem[] = [
     description: 'Led technology team, oversaw projects, managed developers, maintained tools for biosecurity initiatives.'
   },
   {
+    id: 121,
+    type: 'Work Experience',
+    areaOfFocus: ['Web Development', 'Project Management', 'Leadership', 'Agriculture'],
+    title: 'Digital Team Lead (Part-Time)',
+    organization: 'Synthesis Agri-Food Network',
+    organizationLink: 'https://synthesis.ag/',
+    startDate: 'Jun 2026',
+    description: `<ul><li>Returned to lead the digital team on a half-time basis, alongside half-time development work at Farm Health Guardian.</li><li>Supervise the development team and any outsourced IT services.</li><li>Oversee digital/web-based projects, including executing the overall project plan, managing dependencies, prioritizing issues and opportunities, managing risks, delegating tasks, controlling scope, and adhering to schedule and budget.</li></ul>`,
+    significant: true
+  },
+  {
     id: 3,
     type: 'Work Experience',
     areaOfFocus: ['Web Development', 'Project Management', 'Agriculture'],
@@ -618,6 +629,15 @@ export const resumeItems: ResumeItem[] = [
     endDate: '2018'
   },
   {
+    id: 123,
+    type: 'Other',
+    areaOfFocus: ['Barbershop', 'Quartet'],
+    title: 'Tenor - Game Time',
+    organization: 'Quartets',
+    startDate: '2026',
+    description: '<ul><li>2026 Ontario District Nighthawks Trophy Winners</li></ul>'
+  },
+  {
     id: 120,
     type: 'Other',
     areaOfFocus: ['Barbershop', 'Quartet'],
@@ -1056,6 +1076,16 @@ export const resumeItems: ResumeItem[] = [
     startDate: 'May 2024'
   },
   {
+    id: 122,
+    type: 'Volunteering',
+    areaOfFocus: ['Agriculture', 'Board Governance', 'Leadership'],
+    title: 'Chair - Governance Committee',
+    organization: 'AgScape',
+    organizationLink: 'https://agscape.ca/',
+    startDate: 'Sep 2026',
+    significant: true
+  },
+  {
     id: 105,
     type: 'Volunteering',
     areaOfFocus: ['Agriculture'],
@@ -1100,6 +1130,7 @@ export const resumeItems: ResumeItem[] = [
     organization: 'Fergus Pipe Band',
     organizationLink: 'https://www.ferguspipeband.ca/',
     startDate: '2024',
+    endDate: '2026'
   },
   {id: 110,
     type: 'Volunteering',
@@ -1108,6 +1139,7 @@ export const resumeItems: ResumeItem[] = [
     organization: 'Fergus Pipe Band',
     organizationLink: 'https://www.ferguspipeband.ca/',
     startDate: '2024',
+    endDate: '2026'
   },
   {
     id: 111,
