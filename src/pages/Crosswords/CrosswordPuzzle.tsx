@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 
 interface CrosswordPuzzleProps {
   description?: string;
@@ -10,16 +9,10 @@ const CrosswordPuzzle = ({ description, puzzleId }: CrosswordPuzzleProps) => {
   const iframeSrc = `https://puzzleme.amuselabs.com/pmm/crossword?id=${puzzleId}&set=${PUZZLE_SET}&embed=1`;
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-      className="space-y-6"
-    >
+    <div className="animate-fade-in space-y-6">
       <div className="max-w-4xl mx-auto">
         {description && (
-          <p 
+          <div 
             className="dark:text-white [&_p]:mb-2 [&_a]:font-bold custom-link" 
             dangerouslySetInnerHTML={{ __html: description }} 
           />
@@ -40,7 +33,7 @@ const CrosswordPuzzle = ({ description, puzzleId }: CrosswordPuzzleProps) => {
           aria-label="Puzzle Me Game"
         />
       </div>
-    </motion.div>
+    </div>
   );
 };
 

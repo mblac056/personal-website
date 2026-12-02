@@ -7,56 +7,49 @@ type ThemeContextType = {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
+const readSavedTheme = () => {
+  try {
+    return localStorage.getItem('theme');
+  } catch {
+    return null;
+  }
+};
+
+const applyTheme = (dark: boolean) => {
+  document.documentElement.classList.toggle('dark', dark);
+  document.documentElement.classList.toggle('mode-dark', dark);
+};
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    // Check if theme is saved in localStorage
-    const savedTheme = localStorage.getItem('theme');
-    
-    // If theme is saved, use it
-    if (savedTheme) {
-      return savedTheme === 'dark';
-    }
-    
-    // Otherwise, check system preference
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
-  });
+  // Pages are pre-rendered at build time, where there is no browser to ask.
+  // Start in light mode and sync with the class the inline <head> script
+  // already applied (from the saved or system preference) once mounted.
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
-    // Apply dark mode class to HTML element
-    if (isDarkMode) {
-      document.documentElement.classList.add('mode-dark');
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-    } else {
-      document.documentElement.classList.remove('mode-dark');
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-    }
-    
-    // Log for debugging
-    console.log('Dark mode:', isDarkMode);
-    console.log('HTML classes:', document.documentElement.classList);
-  }, [isDarkMode]);
+    setIsDarkMode(document.documentElement.classList.contains('dark'));
 
-  // Add a listener for system preference changes
-  useEffect(() => {
+    // Follow system preference changes unless the visitor chose a theme.
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    
     const handleChange = (e: MediaQueryListEvent) => {
-      if (!localStorage.getItem('theme')) {
+      if (!readSavedTheme()) {
+        applyTheme(e.matches);
         setIsDarkMode(e.matches);
       }
     };
-    
     mediaQuery.addEventListener('change', handleChange);
-    
-    return () => {
-      mediaQuery.removeEventListener('change', handleChange);
-    };
+    return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
 
   const toggleDarkMode = () => {
-    setIsDarkMode(prev => !prev);
+    const next = !isDarkMode;
+    applyTheme(next);
+    try {
+      localStorage.setItem('theme', next ? 'dark' : 'light');
+    } catch {
+      // Storage unavailable (e.g. private mode); the toggle still works for this visit.
+    }
+    setIsDarkMode(next);
   };
 
   return (
@@ -66,10 +59,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useTheme() {
   const context = useContext(ThemeContext);
   if (context === undefined) {
     throw new Error('useTheme must be used within a ThemeProvider');
   }
   return context;
-} 
+}

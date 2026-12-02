@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
-import { useSearchParams, useParams, useNavigate } from 'react-router-dom';
+import { useSearchParams, useParams, useNavigate } from 'react-router';
 import CrosswordPuzzle from './CrosswordPuzzle';
 import { crosswords, Crossword } from '../../data/crosswords';
 
@@ -17,45 +17,31 @@ const Crosswords = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const { puzzleId } = useParams();
   const navigate = useNavigate();
-  const [selectedTag, setSelectedTag] = useState<string | null>(
-    searchParams.get('tag')
-  );
-  const [selectedPuzzle, setSelectedPuzzle] = useState<Crossword | null>(null);
-  const [isSolving, setIsSolving] = useState(false);
+  // Derived from the URL (not an effect) so pre-rendered puzzle pages
+  // contain the puzzle itself rather than the list.
+  const selectedPuzzle = puzzleId ? crosswords.find(p => p.id === puzzleId) ?? null : null;
+  const isSolving = selectedPuzzle !== null;
 
-  // Find the puzzle by ID if puzzleId is in the URL
+  // Unknown puzzle IDs go back to the list
   useEffect(() => {
-    if (puzzleId) {
-      const puzzle = crosswords.find(p => p.id === puzzleId);
-      if (puzzle) {
-        setSelectedPuzzle(puzzle);
-        setIsSolving(true);
-      } else {
-        // If puzzle not found, redirect to the crosswords page
-        navigate('/crosswords');
-      }
-    } else {
-      // Reset state when navigating back to the list
-      setSelectedPuzzle(null);
-      setIsSolving(false);
+    if (puzzleId && !selectedPuzzle) {
+      navigate('/crosswords', { replace: true });
     }
-  }, [puzzleId, navigate]);
+  }, [puzzleId, selectedPuzzle, navigate]);
 
-  useEffect(() => {
-    if (selectedTag) {
-      setSearchParams({ tag: selectedTag });
-    } else {
-      setSearchParams({});
-    }
-  }, [selectedTag, setSearchParams]);
+  // The tag filter lives in the URL (?tag=...). The pre-rendered HTML is the
+  // unfiltered list, so only apply the filter once hydrated to keep them in sync.
+  const [isHydrated, setIsHydrated] = useState(false);
+  useEffect(() => setIsHydrated(true), []);
+  const selectedTag = isHydrated ? searchParams.get('tag') : null;
 
-  const sortedCrosswords = crosswords.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  const sortedCrosswords = [...crosswords].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   const filteredCrosswords = selectedTag
     ? sortedCrosswords.filter(puzzle => puzzle.tags.includes(selectedTag))
     : sortedCrosswords;
 
   const handleTagClick = (tag: string) => {
-    setSelectedTag(selectedTag === tag ? null : tag);
+    setSearchParams(selectedTag === tag ? {} : { tag }, { replace: true });
   };
 
   const handlePuzzleSelect = (puzzle: Crossword) => {
@@ -67,12 +53,7 @@ const Crosswords = () => {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-    >
+    <div className="animate-fade-in">
 
 
       {!isSolving ? (
@@ -123,9 +104,9 @@ const Crosswords = () => {
                 </div>
                 <p className="text-sm text-gray-500 mb-2 dark:text-white">{puzzle.date}</p>
                 {puzzle.description && (
-                  <p className="text-gray-600 mb-4 text-sm [&_p]:mb-2 [&_a]:font-bold [&_a]:text-gray-700 [&_a]:hover:text-gray-900 dark:text-white dark:[&_a]:hover:text-gray-100 dark:[&_a]:text-gray-300">
+                  <div className="text-gray-600 mb-4 text-sm [&_p]:mb-2 [&_a]:font-bold [&_a]:text-gray-700 [&_a]:hover:text-gray-900 dark:text-white dark:[&_a]:hover:text-gray-100 dark:[&_a]:text-gray-300">
                     <div dangerouslySetInnerHTML={{ __html: puzzle.description }} />
-                  </p>
+                  </div>
                 )}
                 <button
                   onClick={() => handlePuzzleSelect(puzzle)}
@@ -158,7 +139,7 @@ const Crosswords = () => {
           )}
         </div>
       )}
-    </motion.div>
+    </div>
   );
 };
 

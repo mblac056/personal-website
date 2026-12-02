@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
 import { useState } from 'react';
+import ContactLink from '../../components/ContactLink';
 import ResumeSection from './ResumeSection';
 import MultiRangeSlider, { ChangeResult } from "multi-range-slider-react";
 import PhoneIcon from '../../images/phone.svg';
@@ -77,12 +77,7 @@ const ResumePage = () => {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-    >
+    <div className="animate-fade-in">
       <style>{sliderStyle}</style>
 
       <section className="mb-16 max-w-4xl mx-auto lg:grid lg:grid-cols-[250px_1fr] lg:gap-8">
@@ -144,11 +139,11 @@ const ResumePage = () => {
           <div className="flex justify-between flex-col gap-1 items-center sm:flex-row sm:gap-6 text-xs">
             <div className="flex items-center gap-2 flex-row">
               <PhoneIcon />
-              <a href="tel:226-343-5363">226-343-5363</a>
+              <ContactLink type="phone" placeholder="Show phone number" revealOnClick />
             </div>
             <div className="flex items-center gap-2 flex-row">
               <EmailIcon />
-              <a href="mailto:michael@michael-black.com">michael@michael-black.com</a>
+              <ContactLink type="email" placeholder="Email" />
             </div>
             <div className="flex items-center gap-2 flex-row">
               <HomeIcon />
@@ -201,7 +196,7 @@ const ResumePage = () => {
           />
         </div>
       </section>
-    </motion.div>
+    </div>
   );
 };
 

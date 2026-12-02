@@ -12,4 +12,12 @@ module.exports = {
     "react-refresh/only-export-components": "warn",
     "no-undef": "off",
   },
+  overrides: [
+    {
+      // React Router route modules export meta/Layout/etc. alongside the component;
+      // its Vite plugin handles hot reloading for those exports.
+      files: ["src/root.tsx", "src/routes/**/*.tsx"],
+      rules: { "react-refresh/only-export-components": "off" },
+    },
+  ],
 };
