@@ -107,7 +107,8 @@ const ResumeSection: React.FC<ResumeSectionProps> = ({
         </span>
       </h3>
       <div className="space-y-2">
-        <AnimatePresence mode="popLayout">
+        {/* initial={false}: entries are visible in the pre-rendered HTML; only filter changes animate */}
+        <AnimatePresence mode="popLayout" initial={false}>
           {sortedItems.map((item, index) => {
             const isFirstInGroup = index === 0 || sortedItems[index - 1].organization !== item.organization;
             const isLastInGroup = index === sortedItems.length - 1 || sortedItems[index + 1].organization !== item.organization;

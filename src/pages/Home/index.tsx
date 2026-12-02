@@ -1,15 +1,10 @@
-import { motion } from 'framer-motion';
+import ContactLink from '../../components/ContactLink';
 import headshot from '../../images/headshot.jpg';
 
 const Home = () => {
   
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-    >
+    <div className="animate-fade-in">
       <section className="mb-6 max-w-4xl mx-auto">
         <img 
           src={headshot} 
@@ -26,7 +21,7 @@ const Home = () => {
 
           <p className="mb-4">I'm also proud to serve as Chair of the Board for the <a href="https://www.tessresearch.org/" className="font-medium" target="_blank" rel="noopener noreferrer">TESS Research Foundation</a>, a patient-led non-profit working to improve the lives of families affected by SLC13A5 Epilepsy. <a href="https://youtu.be/FjhdkjMSZA0?si=h6kjV0RvwHNuCsGw" className="font-medium" target="_blank" rel="noopener noreferrer">Here's a quick video</a> if you want to learn more.</p>
 
-          <p className="mb-4">Outside of work, you'll usually find me hanging out with my wife, Amber, and sons, Rowan and Malcolm, solving or building crossword puzzles, working on custom websites, enjoying a good beer, 3D printing something, or listening to a podcast. Always looking for the next great project — if you've got an idea, <a href="mailto:michael@michael-black.com" className="font-medium" target="_blank" rel="noopener noreferrer">drop me a line</a>. I love a new challenge!</p>
+          <p className="mb-4">Outside of work, you'll usually find me hanging out with my wife, Amber, and sons, Rowan and Malcolm, solving or building crossword puzzles, working on custom websites, enjoying a good beer, 3D printing something, or listening to a podcast. Always looking for the next great project — if you've got an idea, <ContactLink type="email" className="font-medium" placeholder="drop me a line">drop me a line</ContactLink>. I love a new challenge!</p>
 
           <p className="text-lg text-[--primary-color]">
             Like what I do? Please consider <a href="https://www.buymeacoffee.com/michael.black" className="font-medium" target="_blank" rel="noopener noreferrer">buying me a coffee</a>.
@@ -34,7 +29,7 @@ const Home = () => {
         </div>
       </section>
 
-    </motion.div>
+    </div>
   );
 };
 

@@ -43,12 +43,32 @@ A modern, responsive personal website built with React, TypeScript, and Tailwind
    ```bash
    npm run build
    ```
+   Every page (including each crossword) is pre-rendered to static HTML in `build/client`,
+   along with `sitemap.xml` and `robots.txt`. Preview it with `npm run preview`.
+
+## Pre-rendering and SEO
+
+The site uses React Router's framework mode with `ssr: false` and a `prerender` list
+(`react-router.config.ts`). Routes live in `src/routes.ts`; each route module in `src/routes/`
+exports a `meta` function for its title, description and canonical URL. New crosswords added to
+`src/data/crosswords.ts` are pre-rendered automatically.
+
+Because pages are rendered at build time, code that touches `window`, `document` or
+`localStorage` must run inside `useEffect` or an event handler, not during render.
+
+## Contact details
+
+Email and phone are never in the HTML or JS in readable form. They're stored reversed and
+base64-encoded in `src/components/ContactLink.tsx` and decoded in the browser (the phone number
+only on click). To change one, run `btoa([...'new@value.com'].reverse().join(''))` in a browser
+console and paste the result into `CONTACTS`.
 
 ## Project Structure
 
 ```
 src/
 ├── components/     # Reusable UI components
+├── routes/        # Route modules (page + meta tags)
 ├── pages/         # Page components
 ├── data/          # Data stores
 ├── types/         # TypeScript type definitions
@@ -57,7 +77,7 @@ src/
 
 ## Deployment
 
-The website is configured for deployment on Netlify. Simply connect your GitHub repository to Netlify, and it will automatically deploy when you push changes to the main branch.
+The website is configured for deployment on Netlify (`netlify.toml`: build with `npm run build`, publish `build/client`). Unknown URLs are served the client-side app with a real 404 status via `public/_redirects`.
 
 ## Contributing
 

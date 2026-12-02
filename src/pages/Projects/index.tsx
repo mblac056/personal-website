@@ -16,13 +16,7 @@ const ProjectsPage = () => {
     : projects;
   
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-      className="max-w-4xl mx-auto"
-    >
+    <div className="animate-fade-in max-w-4xl mx-auto">
       <h1 className="text-4xl font-bold mb-8 dark:text-white">Projects</h1>
       
       {/* Technology filter */}
@@ -61,7 +55,7 @@ const ProjectsPage = () => {
           <ProjectCard key={project.id} project={project} />
         ))}
       </div>
-    </motion.div>
+    </div>
   );
 };
 

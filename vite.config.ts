@@ -1,12 +1,12 @@
 import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react-swc";
+import { reactRouter } from "@react-router/dev/vite";
 import path from "path";
-import svgr from 'vite-plugin-svgr'
+import svgr from "vite-plugin-svgr";
 
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
-    react(),
+    reactRouter(),
     svgr({
       svgrOptions: {
         ref: true,
@@ -24,6 +24,11 @@ export default defineConfig({
       "@features": path.resolve("src/features"),
       "@entities": path.resolve("src/entities"),
     },
+  },
+  ssr: {
+    // This package imports its own CSS file, which Node can't load during
+    // pre-rendering, so let Vite bundle it.
+    noExternal: ["multi-range-slider-react"],
   },
   build: {
     target: "es2020",
