@@ -2,7 +2,10 @@ import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse }
 import type { ReactNode } from "react";
 import Navbar from "./components/Navbar";
 import { ThemeProvider } from "./context/ThemeContext";
+import site from "./site.config.json";
 import "./index.css";
+
+const GA_ID = site.googleAnalyticsId;
 
 // Runs before first paint so the saved / system theme applies without a flash.
 const themeScript = `
@@ -19,7 +22,7 @@ const gtagScript = `
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-CM39K14P7W');
+  gtag('config', '${GA_ID}');
 `;
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -32,7 +35,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-CM39K14P7W"></script>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
         <script dangerouslySetInnerHTML={{ __html: gtagScript }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

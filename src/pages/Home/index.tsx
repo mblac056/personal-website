@@ -1,14 +1,17 @@
 import ContactLink from '../../components/ContactLink';
-import headshot from '../../images/headshot.jpg';
+import headshot from '../../images/headshot.webp';
 
 const Home = () => {
-  
   return (
     <div className="animate-fade-in">
       <section className="mb-6 max-w-4xl mx-auto">
-        <img 
-          src={headshot} 
-          alt="Michael Black" 
+        <img
+          src={headshot}
+          alt="Michael Black"
+          width={240}
+          height={240}
+          // Largest image on the page: fetch it first. Lowercase because React 18 doesn't know fetchPriority yet.
+          {...{ fetchpriority: 'high' }}
           className="mx-auto md:float-left md:mr-8 mb-4 w-60 h-60 rounded-full shadow-xl border-2 border-[--primary-color] block" 
         />
         <h1 className="text-4xl font-medium mb-4 text-center clear-left md:clear-none dark:text-white">Hi, I'm Michael Black</h1>

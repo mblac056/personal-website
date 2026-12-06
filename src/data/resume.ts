@@ -1,16 +1,34 @@
+export const RESUME_ITEM_TYPES = [
+  'Work Experience',
+  'Volunteering',
+  'Project',
+  'Education',
+  'Other',
+  'Recognition',
+  'Certification',
+] as const;
+
+export type ResumeItemType = (typeof RESUME_ITEM_TYPES)[number];
+
+export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+
+/** "2015" or "Feb 2015". Shown as written, and parsed by parseResumeDate in src/lib/resume.ts. */
+export type ResumeDate = `${number}` | `${(typeof MONTHS)[number]} ${number}`;
+
 export interface ResumeItem {
+  /** Must be unique: used as the React key and to track which entries are expanded. */
   id: number;
-  type: 'Work Experience' | 'Volunteering' | 'Project' | 'Education' | 'Other' | 'Recognition' | 'Certification';
+  type: ResumeItemType;
   areaOfFocus: string[];
-  role?: string;
-  logo?: string;
-  startDate: string;
-  endDate?: string;
+  startDate: ResumeDate;
+  /** Omit for ongoing roles ("- Present"). */
+  endDate?: ResumeDate;
   title: string;
   organization: string;
   organizationLink?: string;
+  /** Trusted, hand-written HTML. */
   description?: string;
-  link?: string;
+  /** Shown when no area filter is selected. */
   significant?: boolean;
 }
 
@@ -124,7 +142,7 @@ export const resumeItems: ResumeItem[] = [
     title: 'Website Manager',
     organization: 'Harmonize 4 Speech',
     organizationLink: 'https://harmonize4speech.org/',
-    startDate: 'March 2022'
+    startDate: 'Mar 2022'
   },
   {
     id: 11,
@@ -280,7 +298,7 @@ export const resumeItems: ResumeItem[] = [
     title: 'Tenor Section Leader',
     organization: 'Toronto Northern Lights',
     organizationLink: 'https://northernlightschorus.com/',  
-    startDate: 'March 2020',
+    startDate: 'Mar 2020',
     endDate: 'Dec 2022'
   },
   {
@@ -336,7 +354,7 @@ export const resumeItems: ResumeItem[] = [
     areaOfFocus: ['Just for Fun'],
     title: 'Trivia Host',
     organization: 'Outpost Bottle Shop',
-    startDate: 'March 2025'
+    startDate: 'Mar 2025'
   },
   {
     id: 29,
@@ -356,7 +374,7 @@ export const resumeItems: ResumeItem[] = [
     title: 'Member',
     organization: 'Barbershop Harmony Society',
     organizationLink: 'https://barbershop.org/',
-    startDate: 'Feb, 2009'
+    startDate: 'Feb 2009'
   },
   {
     id: 31,
@@ -1058,7 +1076,7 @@ export const resumeItems: ResumeItem[] = [
     significant: true
   },
   {
-    id: 103,
+    id: 124,
     type: 'Other',
     areaOfFocus: ['Just for Fun'],
     title: 'Champion',
