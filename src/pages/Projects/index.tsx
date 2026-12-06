@@ -1,15 +1,14 @@
-import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { projects, Project } from '../../data/projects';
 import GithubIcon from '../../images/github.svg';
 import ExternalLinkIcon from '../../images/external-link.svg';
 
+// Unique technologies across all projects, alphabetical. The data is static, so compute once.
+const TECHNOLOGIES = [...new Set(projects.flatMap(project => project.technologies))].sort((a, b) => a.localeCompare(b));
+
 const ProjectsPage = () => {
   const [selectedTechnology, setSelectedTechnology] = useState<string | null>(null);
 
-  // Get unique technologies from projects
-  const technologies = [...new Set(projects.flatMap(project => project.technologies))].sort((a, b) => a.localeCompare(b));
-  
   // Filter projects by selected technology
   const filteredProjects = selectedTechnology 
     ? projects.filter(project => project.technologies.includes(selectedTechnology))
@@ -33,7 +32,7 @@ const ProjectsPage = () => {
           >
             All
           </button>
-          {technologies.map(technology => (
+          {TECHNOLOGIES.map(technology => (
             <button
               key={technology}
               onClick={() => setSelectedTechnology(technology)}
@@ -65,15 +64,14 @@ interface ProjectCardProps {
 
 const ProjectCard = ({ project }: ProjectCardProps) => {
   return (
-    <motion.div
-      whileHover={{ y: -5 }}
-      className="bg-white dark:bg-gray-700 rounded-lg shadow-md overflow-hidden"
-    >
+    <div className="bg-white dark:bg-gray-700 rounded-lg shadow-md overflow-hidden transition-transform hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       {project.imageUrl && (
         <div className="h-48 overflow-hidden">
           <img 
-            src={project.imageUrl} 
-            alt={project.title} 
+            src={project.imageUrl}
+            alt={project.title}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         </div>
@@ -100,8 +98,9 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
           <div className="flex gap-2">
             {project.githubUrl && (
               <a 
-                href={project.githubUrl} 
-                target="_blank" 
+                href={project.githubUrl}
+                target="_blank"
+                aria-label={`${project.title} on GitHub`}
                 rel="noopener noreferrer"
                 className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
               >
@@ -110,8 +109,9 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
             )}
             {project.liveUrl && (
               <a 
-                href={project.liveUrl} 
-                target="_blank" 
+                href={project.liveUrl}
+                target="_blank"
+                aria-label={`Visit ${project.title}`}
                 rel="noopener noreferrer"
                 className="text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
               >
@@ -121,7 +121,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

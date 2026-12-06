@@ -1,9 +1,20 @@
+export const CROSSWORD_TAGS = [
+  { name: 'Barbershop', emoji: '💈' },
+  { name: 'NYT Rejects', emoji: '📰' },
+] as const;
+
+export type CrosswordTag = (typeof CROSSWORD_TAGS)[number]['name'];
+
 export interface Crossword {
+  /** URL slug: /crosswords/:id */
   id: string;
   title: string;
+  /** ISO date (YYYY-MM-DD), so plain string comparison sorts chronologically. */
   date: string;
+  /** Trusted, hand-written HTML. */
   description?: string;
-  tags: string[];
+  tags: CrosswordTag[];
+  /** PuzzleMe (amuselabs) puzzle id. */
   puzzleId: string;
 }
 

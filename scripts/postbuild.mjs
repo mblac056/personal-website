@@ -1,8 +1,9 @@
 // Writes sitemap.xml and robots.txt for every page pre-rendered into build/client.
 import { readdirSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import site from "../src/site.config.json" with { type: "json" };
 
-const SITE_URL = "https://michael-black.com";
+const SITE_URL = site.url;
 const OUT = "build/client";
 
 const pages = [];

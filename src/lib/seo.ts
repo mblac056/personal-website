@@ -1,5 +1,7 @@
-export const SITE_URL = "https://michael-black.com";
-export const SITE_NAME = "Michael Black";
+import site from "../site.config.json";
+
+export const SITE_URL = site.url;
+export const SITE_NAME = site.name;
 
 /** Builds the <title>, description, canonical and Open Graph tags for a page. */
 export function pageMeta({

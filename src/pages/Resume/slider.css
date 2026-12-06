@@ -1,0 +1,29 @@
+/* Overrides for multi-range-slider-react. Imported after the component so it
+   comes later in the bundled CSS and wins over the library's own styles. */
+.multi-range-slider {
+  border: none;
+  box-shadow: none;
+  padding: 15px 10px;
+}
+.multi-range-slider .thumb::before {
+  box-shadow: none !important;
+  border: none !important;
+  background-color: #aaa !important;
+}
+.dark .multi-range-slider .thumb::before {
+  background-color: #eee !important;
+}
+.multi-range-slider .thumb .caption * {
+  background-color: var(--primary-color) !important;
+  box-shadow: none !important;
+}
+.multi-range-slider .bar-left,
+.multi-range-slider .bar-right {
+  box-shadow: none !important;
+  background-color: gray !important;
+}
+.multi-range-slider .bar-inner {
+  box-shadow: none !important;
+  border: none !important;
+  background-color: var(--primary-color) !important;
+}
